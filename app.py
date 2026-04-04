@@ -63,11 +63,13 @@ SEO_BY_ENDPOINT = {
         'title': "Kirish - MiniTelegramUZ",
         'description': "MiniTelegramUZ akkauntingizga kiring va real vaqt chatdan foydalanishni boshlang.",
         'keywords': "login chat app, minitelegramuz kirish, flask authentication chat, online messenger login",
+        'robots': 'noindex, follow',
     },
     'register': {
         'title': "Ro'yxatdan o'tish - MiniTelegramUZ",
         'description': "MiniTelegramUZ platformasida ro'yxatdan o'ting va O'zbekcha chat xizmatidan foydalaning.",
         'keywords': "register chat app, chat app signup uzbekistan, minitelegramuz royxatdan otish, flask user registration",
+        'robots': 'noindex, follow',
     },
     'chat': {
         'title': "Chat Dashboard - MiniTelegramUZ",
