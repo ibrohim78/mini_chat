@@ -12,7 +12,6 @@ app.config['SECRET_KEY'] = 'mini-telegram-secret-key-2024'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///telegram.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SITE_URL'] = os.environ.get('SITE_URL', 'https://minitelegramuz.pythonanywhere.com').rstrip('/')
-app.config['GOOGLE_SITE_VERIFICATION'] = os.environ.get('GOOGLE_SITE_VERIFICATION', '').strip()
 
 # Avatar yuklash uchun sozlamalar
 app.config['UPLOADED_AVATARS_DEST'] = 'static/avatars'
@@ -123,7 +122,6 @@ def inject_seo_defaults():
         'seo_canonical': canonical_url,
         'seo_og_image': og_image,
         'seo_schema_data': schema_data,
-        'google_site_verification': app.config.get('GOOGLE_SITE_VERIFICATION'),
     }
 
 db = SQLAlchemy(app)
@@ -289,24 +287,6 @@ def sitemap_xml():
     xml = render_template('sitemap.xml', urls=urls)
     return app.response_class(xml, mimetype='application/xml')
 
-
-@app.route('/google-site-verification')
-def google_site_verification():
-    token = app.config.get('GOOGLE_SITE_VERIFICATION')
-    if not token:
-        abort(404)
-    return app.response_class(f"google-site-verification: {token}", mimetype='text/plain')
-
-
-@app.route('/google<verification_code>.html')
-def google_site_verification_html(verification_code):
-    token = app.config.get('GOOGLE_SITE_VERIFICATION')
-    if not token or verification_code != token:
-        abort(404)
-    return app.response_class(
-        f"google-site-verification: google{verification_code}.html",
-        mimetype='text/plain'
-    )
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
