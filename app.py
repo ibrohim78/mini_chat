@@ -253,7 +253,7 @@ with app.app_context():
 def index():
     return render_template('index.html')
 
-@app.route('/goggle4f0ffe6fbf634ae9.html')
+@app.route('/google4f0ffe6fbf634ae9.html')
 def google_verification():
     return send_from_directory('static', 'google4f0ffe6fbf634ae9.html')
 
