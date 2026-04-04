@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for, request, flash, jsonify, abort
+from flask import Flask, render_template, redirect, url_for, request, flash, jsonify, abort,send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 from flask_socketio import SocketIO, emit, join_room, leave_room
@@ -253,6 +253,9 @@ with app.app_context():
 def index():
     return render_template('index.html')
 
+@app.route('/goggle4f0ffe6fbf634ae9.html')
+def google_verification():
+    return send_from_directory('static', 'google4f0ffe6fbf634ae9.html')
 
 @app.route('/robots.txt')
 def robots_txt():
