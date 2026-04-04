@@ -42,7 +42,7 @@ SEO_DEFAULTS = {
         "xavfsiz chat platforma, messenger loyiha python, modern web messenger, user to user chat, "
         "chatroom flask app, pythonanywhere flask app, mini telegram uz"
     ),
-    'image': '/static/avatars/default.png',
+    'image': '/static/brand/logo-512.png',
     'robots': 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
 }
 
@@ -101,10 +101,11 @@ def inject_seo_defaults():
 
     schema_data = {
         "@context": "https://schema.org",
-        "@type": "WebSite",
+        "@type": "Organization",
         "name": SEO_DEFAULTS['site_name'],
         "url": absolute_url('/'),
         "description": SEO_DEFAULTS['description'],
+        "logo": absolute_url('/static/brand/logo-512.png'),
         "author": {
             "@type": "Person",
             "name": SEO_DEFAULTS['author'],
@@ -252,6 +253,10 @@ with app.app_context():
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/favicon.ico')
+def favicon():
+    return send_from_directory('static/brand', 'favicon.ico')
 
 @app.route('/google4f0ffe6fbf634ae9.html')
 def google_verification():
