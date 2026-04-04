@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for, request, flash, jsonify
+from flask import Flask, render_template, redirect, url_for, request, flash, jsonify, abort
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 from flask_socketio import SocketIO, emit, join_room, leave_room
@@ -11,6 +11,8 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = 'mini-telegram-secret-key-2024'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///telegram.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SITE_URL'] = os.environ.get('SITE_URL', 'https://minitelegramuz.pythonanywhere.com').rstrip('/')
+app.config['GOOGLE_SITE_VERIFICATION'] = os.environ.get('GOOGLE_SITE_VERIFICATION', '').strip()
 
 # Avatar yuklash uchun sozlamalar
 app.config['UPLOADED_AVATARS_DEST'] = 'static/avatars'
@@ -21,6 +23,106 @@ ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+
+SEO_DEFAULTS = {
+    'site_name': 'MiniTelegramUZ',
+    'author': 'MiniTelegramUZ Team',
+    'description': (
+        "MiniTelegramUZ - Flask va Socket.IO asosida yaratilgan O'zbekcha onlayn chat platformasi. "
+        "Real vaqt xabar almashish, private chat, group chat va qulay messenger tajribasi."
+    ),
+    'keywords': (
+        "chat app uzbekistan, online chat python flask, minitelegramuz chat, Ibrohim baxtiyorov project, "
+        "uzbek chat app, flask chat application, socketio chat app, realtime messenger uzbekistan, "
+        "web chat uz, mini telegram web app, private chat platform, group chat website, "
+        "secure online chat, instant messaging app uzbekistan, flask socketio project, "
+        "python chat website, social messaging uzbek, telegram clone flask, instagram style chat app, "
+        "simple messenger web app, bepul chat ilovasi, ozbekcha chat tizimi, onlayn suhbat platformasi, "
+        "tezkor xabar almashish, group messaging app, live chat web app, chat dasturi uzbek tilida, "
+        "xavfsiz chat platforma, messenger loyiha python, modern web messenger, user to user chat, "
+        "chatroom flask app, pythonanywhere flask app, mini telegram uz"
+    ),
+    'image': '/static/avatars/default.png',
+    'robots': 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+}
+
+
+SEO_BY_ENDPOINT = {
+    'index': {
+        'title': "MiniTelegramUZ - O'zbekcha Online Chat App",
+        'description': (
+            "MiniTelegramUZ - O'zbekistondagi foydalanuvchilar uchun Flask asosida yaratilgan tezkor online chat platformasi."
+        ),
+        'keywords': (
+            "chat app uzbekistan, minitelegramuz chat, online chat python flask, realtime chat uzbek, "
+            "flask messenger project, web chat uzbekistan"
+        ),
+    },
+    'login': {
+        'title': "Kirish - MiniTelegramUZ",
+        'description': "MiniTelegramUZ akkauntingizga kiring va real vaqt chatdan foydalanishni boshlang.",
+        'keywords': "login chat app, minitelegramuz kirish, flask authentication chat, online messenger login",
+    },
+    'register': {
+        'title': "Ro'yxatdan o'tish - MiniTelegramUZ",
+        'description': "MiniTelegramUZ platformasida ro'yxatdan o'ting va O'zbekcha chat xizmatidan foydalaning.",
+        'keywords': "register chat app, chat app signup uzbekistan, minitelegramuz royxatdan otish, flask user registration",
+    },
+    'chat': {
+        'title': "Chat Dashboard - MiniTelegramUZ",
+        'description': "MiniTelegramUZ chat oynasi: private chat va group chat uchun tezkor realtime muloqot.",
+        'keywords': "private chat dashboard, group chat realtime, socketio messenger, flask chat panel",
+        'robots': 'noindex, nofollow',
+    },
+}
+
+
+def absolute_url(path=''):
+    base_url = app.config.get('SITE_URL') or request.url_root.rstrip('/')
+    if not path:
+        return base_url
+    return f"{base_url}{path}"
+
+
+@app.context_processor
+def inject_seo_defaults():
+    endpoint = request.endpoint
+    endpoint_data = SEO_BY_ENDPOINT.get(endpoint, {})
+    title = endpoint_data.get('title', SEO_DEFAULTS['site_name'])
+    description = endpoint_data.get('description', SEO_DEFAULTS['description'])
+    keywords = endpoint_data.get('keywords', SEO_DEFAULTS['keywords'])
+    robots = endpoint_data.get('robots', SEO_DEFAULTS['robots'])
+    canonical_url = absolute_url(request.path)
+    og_image = endpoint_data.get('image', SEO_DEFAULTS['image'])
+    if og_image.startswith('/'):
+        og_image = absolute_url(og_image)
+
+    schema_data = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": SEO_DEFAULTS['site_name'],
+        "url": absolute_url('/'),
+        "description": SEO_DEFAULTS['description'],
+        "author": {
+            "@type": "Person",
+            "name": SEO_DEFAULTS['author'],
+        },
+        "inLanguage": "uz-UZ",
+    }
+
+    return {
+        'site_name': SEO_DEFAULTS['site_name'],
+        'seo_title': title,
+        'seo_description': description,
+        'seo_keywords': keywords,
+        'seo_robots': robots,
+        'seo_author': SEO_DEFAULTS['author'],
+        'seo_canonical': canonical_url,
+        'seo_og_image': og_image,
+        'seo_schema_data': schema_data,
+        'google_site_verification': app.config.get('GOOGLE_SITE_VERIFICATION'),
+    }
 
 db = SQLAlchemy(app)
 socketio = SocketIO(app, cors_allowed_origins="*")
@@ -150,6 +252,57 @@ with app.app_context():
 @app.route('/')
 def index():
     return render_template('index.html')
+
+
+@app.route('/robots.txt')
+def robots_txt():
+    robots_content = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /chat\n"
+        "Disallow: /get_messages/\n"
+        "Disallow: /get_group_messages/\n"
+        f"Sitemap: {absolute_url('/sitemap.xml')}\n"
+    )
+    return app.response_class(robots_content, mimetype='text/plain')
+
+
+@app.route('/sitemap.xml')
+def sitemap_xml():
+    now = datetime.utcnow().date().isoformat()
+    public_endpoints = ['index', 'login', 'register']
+    urls = []
+
+    for endpoint in public_endpoints:
+        url = absolute_url(url_for(endpoint))
+        urls.append({
+            'loc': url,
+            'lastmod': now,
+            'changefreq': 'weekly',
+            'priority': '0.9'
+        })
+
+    xml = render_template('sitemap.xml', urls=urls)
+    return app.response_class(xml, mimetype='application/xml')
+
+
+@app.route('/google-site-verification')
+def google_site_verification():
+    token = app.config.get('GOOGLE_SITE_VERIFICATION')
+    if not token:
+        abort(404)
+    return app.response_class(f"google-site-verification: {token}", mimetype='text/plain')
+
+
+@app.route('/google<verification_code>.html')
+def google_site_verification_html(verification_code):
+    token = app.config.get('GOOGLE_SITE_VERIFICATION')
+    if not token or verification_code != token:
+        abort(404)
+    return app.response_class(
+        f"google-site-verification: google{verification_code}.html",
+        mimetype='text/plain'
+    )
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():

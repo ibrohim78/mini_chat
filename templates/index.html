@@ -1,12 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}Bosh sahifa{% endblock %}
+{% block title %}{{ seo_title }}{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center mt-5">
     <div class="col-md-8 text-center">
-        <h1 class="display-4 mb-4">Mini Telegramga xush kelibsiz!</h1>
-        <p class="lead mb-4">Oddiy va tezkor xabar almashish tizimi</p>
+        <h1 class="display-4 mb-4">MiniTelegramUZ ga xush kelibsiz</h1>
+        <p class="lead mb-3">O'zbekcha tezkor muloqot uchun yaratilgan online chat platformasi</p>
+        <p class="text-muted mb-4">
+            MiniTelegramUZ - real vaqt chat, private suhbatlar, group chat va zamonaviy messenger tajribasini
+            bir joyda taqdim etuvchi Flask asosidagi web ilova.
+        </p>
         
         {% if not current_user.is_authenticated %}
             <div class="mt-4">
@@ -56,4 +60,43 @@
         </div>
     </div>
 </div>
+
+<section class="row mt-5">
+    <div class="col-lg-10 mx-auto">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h4 mb-3">MiniTelegramUZ haqida batafsil</h2>
+                <p>
+                    MiniTelegramUZ - bu chat app uzbekistan bozori uchun yo'naltirilgan, sodda va tez ishlaydigan
+                    web messenger yechimidir. Platforma online chat python flask texnologiyasida qurilgan bo'lib,
+                    foydalanuvchiga ro'yxatdan o'tish, tizimga kirish va bir necha soniyada muloqotni boshlash imkonini beradi.
+                    Loyihaning asosiy g'oyasi shundan iboratki, murakkab sozlamalarsiz ham odamlar bir-biri bilan sifatli
+                    bog'lana olishi kerak. Shu sababli interfeys yengil, tugmalar aniq, xabarlar oqimi esa real vaqt rejimida yangilanadi.
+                    MiniTelegramUZ chat nafaqat oddiy foydalanuvchi uchun, balki flask chat application misoli izlayotgan
+                    dasturchilar uchun ham foydali demo loyiha bo'lib xizmat qiladi.
+                </p>
+                <p>
+                    Ushbu platformada private chat va group chat funksiyalari bitta joyda ishlaydi, bu esa realtime messenger uzbekistan
+                    formatida tezkor aloqa qilishga yordam beradi. Socket.IO asosidagi mexanizm sababli xabar yuborilganda yangilik darhol
+                    ko'rinadi va foydalanuvchi live chat web app qulayligini his qiladi. Mini telegram web app konsepsiyasi asosida ishlab chiqilgan
+                    loyiha telegram clone flask yo'nalishidagi amaliy tajribani ham ko'rsatadi. Bepul chat ilovasi sifatida bu tizim talaba,
+                    freelancer, kichik jamoa yoki do'stlar guruhi uchun qulay. Shu bilan birga xavfsiz chat platforma tamoyiliga amal qilinib,
+                    foydalanuvchi autentifikatsiyasi va asosiy ma'lumotlar boshqaruvi Flask orqali nazorat qilinadi.
+                </p>
+                <p>
+                    Agar siz python chat website yoki flask socketio project namunasini qidirayotgan bo'lsangiz, MiniTelegramUZ amaliy va tushunarli
+                    variant hisoblanadi. Platforma pythonanywhere flask app muhitida joylashtirishga mos, shuning uchun ishga tushirish jarayoni ham
+                    soddalashtirilgan. Bu loyiha ozbekcha chat tizimi, onlayn suhbat platformasi va instant messaging app uzbekistan kabi ehtiyojlar
+                    uchun mos keladi. Qisqacha aytganda, MiniTelegramUZ bugungi kundagi modern web messenger talablariga mos ravishda ishlab chiqilgan,
+                    tezkor xabar almashish va barqaror foydalanuvchi tajribasini taqdim etuvchi ishonchli yechimdir.
+                </p>
+                <p class="mb-0">
+                    SEO maqsadida ushbu sahifa chat dasturi uzbek tilida, web chat uzbekistan, simple messenger web app, user to user chat,
+                    group messaging app va minitelegramuz chat kabi kalit iboralarni tabiiy kontekstda yoritadi. Natijada Google qidiruv tizimida
+                    loyihaning topilishi osonlashadi va yangi foydalanuvchilarni jalb qilish imkoniyati oshadi.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
