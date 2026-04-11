@@ -2,125 +2,89 @@
 
 {% block title %}{{ seo_title }}{% endblock %}
 
-<head>
-    <title>Mini Telegram Chat | Online Chat App</title>
-<meta name="description" content="Mini Telegram Chat — bu oddiy va tez ishlaydigan online chat ilovasi. Flask yordamida yaratilgan.">
-<meta name="keywords" content="chat, telegram chat, flask chat, online chat, python chat">
-<meta name="robots" content="index, follow">
-</head>
-
-<body>
-    <h1>Mini Telegram Chat</h1>
-
-<p>
-Mini Telegram Chat — bu Python (Flask) yordamida yaratilgan oddiy online chat ilovasi.
-Bu yerda foydalanuvchilar real vaqt rejimida yozishishi mumkin.
-</p>
-
-<h2>Imkoniyatlar</h2>
-<ul>
-  <li>Real-time chat</li>
-  <li>Oddiy va tez ishlaydi</li>
-  <li>Minimal dizayn</li>
-</ul>
-</body>
-
 {% block content %}
-<title>Mini Chat App</title>
-<meta name="description" content="Simple online chat application">
-<h1>Mini Telegram Chat</h1>
-<p>This is an online chat application built with Flask.</p>
-<div class="row justify-content-center mt-5">
-    <div class="col-md-8 text-center">
-        <h1 class="display-4 mb-4">MiniTelegramUZ ga xush kelibsiz</h1>
-        <p class="lead mb-3">O'zbekcha tezkor muloqot uchun yaratilgan online chat platformasi</p>
-        <p class="text-muted mb-4">
-            MiniTelegramUZ - real vaqt chat, private suhbatlar, group chat va zamonaviy messenger tajribasini
-            bir joyda taqdim etuvchi Flask asosidagi web ilova.
-        </p>
-        
-        {% if not current_user.is_authenticated %}
-            <div class="mt-4">
-                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg me-2">
-                    <i class="fas fa-sign-in-alt"></i> Kirish
-                </a>
-                <a href="{{ url_for('register') }}" class="btn btn-success btn-lg">
-                    <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
-                </a>
-            </div>
-        {% else %}
-            <div class="mt-4">
-                <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg">
-                    <i class="fas fa-comments"></i> Chatga o'tish
-                </a>
-            </div>
-        {% endif %}
-    </div>
-</div>
+<section class="row justify-content-center mt-4 mt-lg-5">
+    <div class="col-lg-10">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-lg-5 text-center">
+                <span class="badge bg-primary-subtle text-primary mb-3">O'zbekcha realtime messenger</span>
+                <h1 class="display-5 fw-bold mb-3">MiniTelegramUZ bilan tezkor va sodda muloqot qiling</h1>
+                <p class="lead text-muted mb-4">
+                    Flask va Socket.IO asosida qurilgan ushbu platforma private chat, group chat va real vaqt
+                    xabar almashishni bir joyda jamlaydi.
+                </p>
 
-<div class="row mt-5">
+                {% if not current_user.is_authenticated %}
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                    <a href="{{ url_for('register') }}" class="btn btn-success btn-lg px-4">
+                        <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-4">
+                        <i class="fas fa-sign-in-alt"></i> Kirish
+                    </a>
+                </div>
+                {% else %}
+                <div class="d-flex justify-content-center">
+                    <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg px-4">
+                        <i class="fas fa-comments"></i> Chatga o'tish
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row mt-4 g-4">
     <div class="col-md-4">
-        <div class="card text-center">
-            <div class="card-body">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
                 <i class="fas fa-bolt fa-3x text-primary mb-3"></i>
-                <h5 class="card-title">Tezkor xabarlar</h5>
-                <p class="card-text">Real vaqt rejimida xabar almashing</p>
+                <h2 class="h5">Tezkor ishlash</h2>
+                <p class="mb-0 text-muted">Xabarlar real vaqt rejimida yangilanadi va suhbat uzluksiz davom etadi.</p>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card text-center">
-            <div class="card-body">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
                 <i class="fas fa-users fa-3x text-primary mb-3"></i>
-                <h5 class="card-title">Guruhlar</h5>
-                <p class="card-text">Guruhlar yarating va do'stlaringiz bilan suhbatlashing</p>
+                <h2 class="h5">Private va group chat</h2>
+                <p class="mb-0 text-muted">Yakka tartibdagi suhbatlar va guruh muloqotlari bitta interfeysda ishlaydi.</p>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card text-center">
-            <div class="card-body">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
                 <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
-                <h5 class="card-title">Xavfsiz</h5>
-                <p class="card-text">Ma'lumotlaringiz xavfsiz saqlanadi</p>
+                <h2 class="h5">Autentifikatsiya</h2>
+                <p class="mb-0 text-muted">Foydalanuvchi hisobi, avatar va asosiy kirish nazorati Flask orqali boshqariladi.</p>
             </div>
         </div>
     </div>
-</div>
+</section>
 
-<section class="row mt-5">
+<section class="row mt-4 mt-lg-5">
     <div class="col-lg-10 mx-auto">
         <div class="card border-0 shadow-sm">
-            <div class="card-body">
-                <h2 class="h4 mb-3">MiniTelegramUZ haqida batafsil</h2>
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="h3 mb-3">MiniTelegramUZ nima uchun foydali?</h2>
                 <p>
-                    MiniTelegramUZ - bu chat app uzbekistan bozori uchun yo'naltirilgan, sodda va tez ishlaydigan
-                    web messenger yechimidir. Platforma online chat python flask texnologiyasida qurilgan bo'lib,
-                    foydalanuvchiga ro'yxatdan o'tish, tizimga kirish va bir necha soniyada muloqotni boshlash imkonini beradi.
-                    Loyihaning asosiy g'oyasi shundan iboratki, murakkab sozlamalarsiz ham odamlar bir-biri bilan sifatli
-                    bog'lana olishi kerak. Shu sababli interfeys yengil, tugmalar aniq, xabarlar oqimi esa real vaqt rejimida yangilanadi.
-                    MiniTelegramUZ chat nafaqat oddiy foydalanuvchi uchun, balki flask chat application misoli izlayotgan
-                    dasturchilar uchun ham foydali demo loyiha bo'lib xizmat qiladi.
+                    MiniTelegramUZ O'zbek tilidagi sodda va tezkor web chat tajribasini taqdim etadi. Platforma
+                    foydalanuvchiga ro'yxatdan o'tish, tizimga kirish va bir necha soniya ichida suhbatni boshlash
+                    imkonini beradi. Yengil interfeys va oddiy navigatsiya tufayli loyiha yangi foydalanuvchilar
+                    uchun ham tushunarli.
                 </p>
                 <p>
-                    Ushbu platformada private chat va group chat funksiyalari bitta joyda ishlaydi, bu esa realtime messenger uzbekistan
-                    formatida tezkor aloqa qilishga yordam beradi. Socket.IO asosidagi mexanizm sababli xabar yuborilganda yangilik darhol
-                    ko'rinadi va foydalanuvchi live chat web app qulayligini his qiladi. Mini telegram web app konsepsiyasi asosida ishlab chiqilgan
-                    loyiha telegram clone flask yo'nalishidagi amaliy tajribani ham ko'rsatadi. Bepul chat ilovasi sifatida bu tizim talaba,
-                    freelancer, kichik jamoa yoki do'stlar guruhi uchun qulay. Shu bilan birga xavfsiz chat platforma tamoyiliga amal qilinib,
-                    foydalanuvchi autentifikatsiyasi va asosiy ma'lumotlar boshqaruvi Flask orqali nazorat qilinadi.
-                </p>
-                <p>
-                    Agar siz python chat website yoki flask socketio project namunasini qidirayotgan bo'lsangiz, MiniTelegramUZ amaliy va tushunarli
-                    variant hisoblanadi. Platforma pythonanywhere flask app muhitida joylashtirishga mos, shuning uchun ishga tushirish jarayoni ham
-                    soddalashtirilgan. Bu loyiha ozbekcha chat tizimi, onlayn suhbat platformasi va instant messaging app uzbekistan kabi ehtiyojlar
-                    uchun mos keladi. Qisqacha aytganda, MiniTelegramUZ bugungi kundagi modern web messenger talablariga mos ravishda ishlab chiqilgan,
-                    tezkor xabar almashish va barqaror foydalanuvchi tajribasini taqdim etuvchi ishonchli yechimdir.
+                    Ilova Flask, SQLAlchemy va Socket.IO texnologiyalarida qurilgan. Natijada bu loyiha nafaqat
+                    kundalik muloqot uchun, balki realtime messenger yoki Flask chat application namunasi izlayotgan
+                    dasturchilar uchun ham amaliy misol bo'lib xizmat qiladi.
                 </p>
                 <p class="mb-0">
-                    SEO maqsadida ushbu sahifa chat dasturi uzbek tilida, web chat uzbekistan, simple messenger web app, user to user chat,
-                    group messaging app va minitelegramuz chat kabi kalit iboralarni tabiiy kontekstda yoritadi. Natijada Google qidiruv tizimida
-                    loyihaning topilishi osonlashadi va yangi foydalanuvchilarni jalb qilish imkoniyati oshadi.
+                    Bosh sahifa Google kabi qidiruv tizimlari uchun toza va aniq tuzilgan: yagona
+                    <code>title</code>, <code>description</code>, canonical URL, Open Graph ma'lumotlari va sitemap oqimi mavjud. Bu esa sahifaning
+                    indekslanishini barqarorroq qiladi.
                 </p>
             </div>
         </div>

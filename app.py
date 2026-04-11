@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for, request, flash, jsonify, abort,send_from_directory
+from flask import Flask, render_template, redirect, url_for, request, flash, jsonify, abort, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 from flask_socketio import SocketIO, emit, join_room, leave_room
@@ -12,6 +12,8 @@ app.config['SECRET_KEY'] = 'mini-telegram-secret-key-2024'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///telegram.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SITE_URL'] = os.environ.get('SITE_URL', 'https://minitelegramuz.pythonanywhere.com').rstrip('/')
+app.config['GOOGLE_SITE_VERIFICATION_FILE'] = os.environ.get('GOOGLE_SITE_VERIFICATION_FILE', 'google4f0ffe6fbf634ae9.html')
+app.config['GOOGLE_SITE_VERIFICATION_META'] = os.environ.get('GOOGLE_SITE_VERIFICATION_META', '').strip()
 
 # Avatar yuklash uchun sozlamalar
 app.config['UPLOADED_AVATARS_DEST'] = 'static/avatars'
@@ -57,6 +59,8 @@ SEO_BY_ENDPOINT = {
             "chat app uzbekistan, minitelegramuz chat, online chat python flask, realtime chat uzbek, "
             "flask messenger project, web chat uzbekistan"
         ),
+        'changefreq': 'daily',
+        'priority': '1.0',
     },
     'login': {
         'title': "Kirish - MiniTelegramUZ",
@@ -123,7 +127,27 @@ def inject_seo_defaults():
         'seo_canonical': canonical_url,
         'seo_og_image': og_image,
         'seo_schema_data': schema_data,
+        'google_site_verification_meta': app.config.get('GOOGLE_SITE_VERIFICATION_META', ''),
     }
+
+
+NON_INDEXABLE_ENDPOINTS = {
+    'chat',
+    'get_messages',
+    'get_group_messages',
+    'create_group',
+    'update_avatar',
+}
+
+
+@app.after_request
+def apply_seo_headers(response):
+    endpoint = request.endpoint
+    if endpoint in NON_INDEXABLE_ENDPOINTS:
+        response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive'
+    elif endpoint in {'login', 'register'}:
+        response.headers['X-Robots-Tag'] = 'noindex, follow'
+    return response
 
 db = SQLAlchemy(app)
 socketio = SocketIO(app, cors_allowed_origins="*")
@@ -260,13 +284,16 @@ def favicon():
 
 @app.route('/google4f0ffe6fbf634ae9.html')
 def google_verification():
-    return send_from_directory('static', 'google4f0ffe6fbf634ae9.html')
+    return send_from_directory('static', app.config['GOOGLE_SITE_VERIFICATION_FILE'])
 @app.route('/robots.txt')
 def robots_txt():
     robots_content = (
         "User-agent: *\n"
         "Allow: /\n"
         "Disallow: /chat\n"
+        "Disallow: /logout\n"
+        "Disallow: /create_group\n"
+        "Disallow: /update_avatar\n"
         "Disallow: /get_messages/\n"
         "Disallow: /get_group_messages/\n"
         f"Sitemap: {absolute_url('/sitemap.xml')}\n"
@@ -277,16 +304,17 @@ def robots_txt():
 @app.route('/sitemap.xml')
 def sitemap_xml():
     now = datetime.utcnow().date().isoformat()
-    public_endpoints = ['index', 'login', 'register']
+    public_endpoints = ['index']
     urls = []
 
     for endpoint in public_endpoints:
+        endpoint_data = SEO_BY_ENDPOINT.get(endpoint, {})
         url = absolute_url(url_for(endpoint))
         urls.append({
             'loc': url,
             'lastmod': now,
-            'changefreq': 'weekly',
-            'priority': '0.9'
+            'changefreq': endpoint_data.get('changefreq', 'weekly'),
+            'priority': endpoint_data.get('priority', '0.8')
         })
 
     xml = render_template('sitemap.xml', urls=urls)

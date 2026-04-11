@@ -23,7 +23,9 @@
     <meta name="twitter:title" content="{{ seo_title }}">
     <meta name="twitter:description" content="{{ seo_description }}">
     <meta name="twitter:image" content="{{ seo_og_image }}">
-    <meta name="google-site-verification" content="google4f0ffe6fbf634ae9.html">
+    {% if google_site_verification_meta %}
+    <meta name="google-site-verification" content="{{ google_site_verification_meta }}">
+    {% endif %}
     <link rel="icon" type="image/x-icon" href="{{ url_for('favicon') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='brand/favicon-32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='brand/favicon-16.png') }}">
